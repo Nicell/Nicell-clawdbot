@@ -1,9 +1,4 @@
-import {
-  markdownToIR,
-  type MarkdownIR,
-  type MarkdownStyle,
-  type MarkdownStyleSpan,
-} from "clawdbot/plugin-sdk";
+import { markdownToIR, type MarkdownStyle, type MarkdownStyleSpan } from "openclaw/plugin-sdk";
 
 export type BlueBubblesTextStyle = "bold" | "italic" | "underline" | "strikethrough";
 
@@ -151,9 +146,10 @@ function convertStylesToFormatting(
  * Parses custom underline syntax (++text++) from plain text and returns underline spans.
  * This is applied to text that has already had markdown removed.
  */
-function extractUnderlineSpans(
-  input: string,
-): { text: string; spans: Array<{ start: number; end: number }> } {
+function extractUnderlineSpans(input: string): {
+  text: string;
+  spans: Array<{ start: number; end: number }>;
+} {
   const spans: Array<{ start: number; end: number }> = [];
   let result = "";
   let i = 0;
